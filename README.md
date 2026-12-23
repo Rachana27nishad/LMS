@@ -3,7 +3,7 @@
 A web-based Learning Management System developed using ASP.NET Core MVC.
 
 ## Live Demo
-[Visit Live LMS Website](https://rachana-lms.doasp.net)
+[Visit Live LMS Website](http://rachana-lms.doasp.net/)
 
 ## GitHub Repository
 [View Source Code](https://github.com/Rachana27nishad/LMS)
