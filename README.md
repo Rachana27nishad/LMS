@@ -1,5 +1,11 @@
 # Learning Management System (LMS)
 
+SuperAdmin login- anshrr@gmail.com
+Password - Ansh@123
+Admin create Super Admin
+Admin create Teacher
+Student self register and login
+
 A web-based Learning Management System developed using ASP.NET Core MVC.
 
 ## Live Demo
