@@ -1,0 +1,116 @@
+﻿@model LMS.Models.Course
+
+@using LMS.Models
+
+@{
+    ViewData["Title"] = "Assign Teacher";
+    var teachers = ViewBag.Teachers as IList<ApplicationUser>;
+    var selectedTeacherId = ViewBag.SelectedTeacherId as string;
+}
+
+<div class="container mt-5">
+
+    <div class="card border-0 shadow-lg rounded-4 mx-auto"
+         style="max-width: 650px;">
+
+        <div class="card-header text-white p-4 rounded-top-4"
+             style="background: linear-gradient(135deg, #172554, #2563eb);">
+
+            <h2 class="fw-bold mb-1">Assign Teacher</h2>
+
+            <p class="mb-0">
+                Assign a teacher to manage this course.
+            </p>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">Course Name</label>
+
+                <input class="form-control"
+                       value="@Model.CourseName"
+                       readonly />
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">Category</label>
+
+                <input class="form-control"
+                       value="@Model.Category"
+                       readonly />
+            </div>
+
+            <form asp-controller="Courses"
+                  asp-action="AssignTeacher"
+                  asp-route-id="@Model.CourseId"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-bold">
+                        Select Teacher
+                    </label>
+
+                    <select name="teacherId"
+                            class="form-select form-select-lg"
+                            required>
+
+                        <option value="">
+                            -- Select Teacher --
+                        </option>
+
+                        @if (teachers != null)
+                        {
+                            foreach (var teacher in teachers)
+                            {
+                                if (teacher.Id == selectedTeacherId)
+                                {
+                                    <option value="@teacher.Id" selected>
+                                        @teacher.FullName (@teacher.Email)
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@teacher.Id">
+                                        @teacher.FullName (@teacher.Email)
+                                    </option>
+                                }
+                            }
+                        }
+
+                    </select>
+
+                </div>
+
+                @if (teachers == null || !teachers.Any())
+                {
+                    <div class="alert alert-warning">
+                        No Teacher accounts found. Please register a Teacher first.
+                    </div>
+                }
+
+                <button type="submit"
+                        class="btn btn-primary btn-lg w-100"
+                        disabled="@(teachers == null || !teachers.Any())">
+                    Assign Teacher
+                </button>
+
+                <a asp-controller="Courses"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary w-100 mt-3">
+                    Back to Courses
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>

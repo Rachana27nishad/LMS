@@ -1,0 +1,101 @@
+﻿@model LMS.ViewModels.AdminRegisterViewModel
+
+@{
+    ViewData["Title"] = "Register New Admin";
+}
+
+<div class="container mt-5" style="max-width: 650px;">
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-header text-white text-center p-4"
+             style="background: linear-gradient(135deg, #172554, #2563eb);">
+
+            <h2 class="fw-bold mb-1">Register New Admin</h2>
+            <p class="mb-0">SuperAdmin Control Panel</p>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="alert alert-info">
+                Only SuperAdmin can create new Admin accounts.
+            </div>
+
+            <form asp-controller="Account"
+                  asp-action="AdminRegister"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label fw-semibold"></label>
+                    <input asp-for="FullName"
+                           class="form-control"
+                           placeholder="Enter full name" />
+                    <span asp-validation-for="FullName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold"></label>
+                    <input asp-for="Email"
+                           class="form-control"
+                           placeholder="Enter email address" />
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber"
+                           class="form-label fw-semibold"></label>
+                    <input asp-for="PhoneNumber"
+                           class="form-control"
+                           placeholder="Enter phone number"
+                           type="tel" />
+                    <span asp-validation-for="PhoneNumber"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password"
+                           class="form-label fw-semibold"></label>
+                    <input asp-for="Password"
+                           class="form-control"
+                           placeholder="Create password" />
+                    <span asp-validation-for="Password"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="ConfirmPassword"
+                           class="form-label fw-semibold"></label>
+                    <input asp-for="ConfirmPassword"
+                           class="form-control"
+                           placeholder="Confirm password" />
+                    <span asp-validation-for="ConfirmPassword"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary w-100 py-2 fw-bold">
+                    Register New Admin
+                </button>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary w-100 mt-2">
+                    Back to Home
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

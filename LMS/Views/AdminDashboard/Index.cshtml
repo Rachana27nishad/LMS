@@ -1,0 +1,245 @@
+﻿@model LMS.Models.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4 mb-5">
+
+    <!-- Dashboard Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Admin Dashboard</h2>
+            <p class="text-muted mb-0">
+                Welcome to your LMS Administration Panel.
+            </p>
+        </div>
+
+        <span class="badge bg-primary px-3 py-2 mt-2">
+            Administrator
+        </span>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4">
+
+        <!-- Total Students -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-2">Total Students</p>
+                            <h2 class="fw-bold text-primary mb-1">
+                                @Model.TotalStudents
+                            </h2>
+                            <small class="text-muted">Registered Students</small>
+                        </div>
+
+                        <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                            <span class="fs-2">👨‍🎓</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Teachers -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-2">Total Teachers</p>
+                            <h2 class="fw-bold text-success mb-1">
+                                @Model.TotalTeachers
+                            </h2>
+                            <small class="text-muted">Registered Teachers</small>
+                        </div>
+
+                        <div class="rounded-circle bg-success bg-opacity-10 p-3">
+                            <span class="fs-2">👨‍🏫</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Courses -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-2">Total Courses</p>
+                            <h2 class="fw-bold text-success mb-1">
+                                @Model.TotalCourses
+                            </h2>
+
+                            <a asp-controller="Courses"
+                               asp-action="Index"
+                               class="text-success text-decoration-none small fw-semibold">
+                                Manage Courses →
+                            </a>
+                        </div>
+
+                        <div class="rounded-circle bg-success bg-opacity-10 p-3">
+                            <span class="fs-2">📚</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Assignments -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-2">Total Assignments</p>
+                            <h2 class="fw-bold text-info mb-1">
+                                @Model.TotalAssignments
+                            </h2>
+
+                            <a asp-controller="Assignments"
+                               asp-action="Index"
+                               class="text-info text-decoration-none small fw-semibold">
+                                Manage Assignments →
+                            </a>
+                        </div>
+
+                        <div class="rounded-circle bg-info bg-opacity-10 p-3">
+                            <span class="fs-2">📝</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Submissions -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-2">Total Submissions</p>
+                            <h2 class="fw-bold text-dark mb-1">
+                                @Model.TotalSubmissions
+                            </h2>
+
+                            <a asp-controller="Submissions"
+                               asp-action="AllSubmissions"
+                               class="text-dark text-decoration-none small fw-semibold">
+                                View Submissions →
+                            </a>
+                        </div>
+
+                        <div class="rounded-circle bg-dark bg-opacity-10 p-3">
+                            <span class="fs-2">📂</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Evaluations -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-2">Pending Evaluations</p>
+                            <h2 class="fw-bold text-warning mb-1">
+                                @Model.PendingEvaluations
+                            </h2>
+
+                            <a asp-controller="Submissions"
+                               asp-action="AllSubmissions"
+                               class="text-warning text-decoration-none small fw-semibold">
+                                Evaluate Assignments →
+                            </a>
+                        </div>
+
+                        <div class="rounded-circle bg-warning bg-opacity-10 p-3">
+                            <span class="fs-2">⏳</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card border-0 shadow-sm mt-4">
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-1">Quick Actions</h4>
+
+            <p class="text-muted mb-3">
+                Manage your LMS activities from here.
+            </p>
+
+            <div class="row g-3">
+
+                <!-- Manage Students -->
+                <div class="col-md-6 col-lg-4">
+                    <a asp-controller="StudentManagement"
+                       asp-action="Index"
+                       class="btn btn-primary w-100 py-3">
+                        Manage Students
+                    </a>
+                </div>
+
+                <!-- Manage Teachers -->
+                <div class="col-md-6 col-lg-4">
+                    <a asp-controller="TeacherManagement"
+                       asp-action="Index"
+                       class="btn btn-success w-100 py-3">
+                        Manage Teachers
+                    </a>
+                </div>
+
+                <!-- Add Course -->
+                <div class="col-md-6 col-lg-4">
+                    <a asp-controller="Courses"
+                       asp-action="Create"
+                       class="btn btn-primary w-100 py-3">
+                        + Add New Course
+                    </a>
+                </div>
+
+                <!-- Manage Lessons -->
+                <div class="col-md-6 col-lg-4">
+                    <a asp-controller="Lessons"
+                       asp-action="Index"
+                       class="btn btn-info w-100 py-3">
+                        Manage Lessons
+                    </a>
+                </div>
+
+                <!-- Create Assignment -->
+                <div class="col-md-6 col-lg-4">
+                    <a asp-controller="Assignments"
+                       asp-action="Create"
+                       class="btn btn-success w-100 py-3">
+                        + Create Assignment
+                    </a>
+                </div>
+
+                <!-- Review Submissions -->
+                <div class="col-md-6 col-lg-4">
+                    <a asp-controller="Submissions"
+                       asp-action="AllSubmissions"
+                       class="btn btn-dark w-100 py-3">
+                        Review Submissions
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,67 @@
+﻿@model IEnumerable<LMS.Models.Submission>
+
+@{
+    ViewData["Title"] = "All Submissions";
+}
+
+<div class="container mt-4">
+
+    <h2>All Student Submissions</h2>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Message"]
+        </div>
+    }
+
+    <table class="table table-bordered table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Assignment</th>
+                <th>Course</th>
+                <th>Student ID</th>
+                <th>Uploaded File</th>
+                <th>Submitted Date</th>
+                <th>Marks</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Assignment?.Title</td>
+                    <td>@item.Assignment?.Course?.CourseName</td>
+                    <td>@item.StudentId</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.FilePath))
+                        {
+                            <a href="@item.FilePath"
+                               target="_blank"
+                               class="btn btn-sm btn-primary">
+                                View File
+                            </a>
+                        }
+                        else
+                        {
+                            <span>No File</span>
+                        }
+                    </td>
+                    <td>@item.SubmittedAt.ToString("dd MMM yyyy")</td>
+                    <td>@(item.Marks?.ToString() ?? "Pending")</td>
+                    <td>
+                        <a asp-action="Review"
+                           asp-route-id="@item.SubmissionId"
+                           class="btn btn-primary btn-sm">
+                            Review
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+

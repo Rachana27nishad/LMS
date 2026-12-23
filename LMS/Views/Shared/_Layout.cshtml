@@ -1,0 +1,335 @@
+﻿@using LMS.Models
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    var currentUser = User.Identity?.IsAuthenticated == true
+        ? await UserManager.GetUserAsync(User)
+        : null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Learning Platform</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/LMS.styles.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+            <div class="container-fluid">
+
+                <!-- Brand -->
+                <a class="navbar-brand fw-bold"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    S LEARNING PLATFORM
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <!-- LEFT NAVIGATION -->
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                        <!-- Home -->
+                        <li class="nav-item">
+                            <a class="nav-link text-white"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <!-- SuperAdmin -->
+                            @if (User.IsInRole("SuperAdmin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white"
+                                       asp-controller="SuperAdmin"
+                                       asp-action="Index">
+                                        SuperAdmin Dashboard
+                                    </a>
+                                </li>
+                            }
+
+                            <!-- Admin -->
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white"
+                                       asp-controller="AdminDashboard"
+                                       asp-action="Index">
+                                        Admin Dashboard
+                                    </a>
+                                </li>
+                            }
+
+                            <!-- Teacher -->
+                            @if (User.IsInRole("Teacher"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white"
+                                       asp-controller="TeacherDashboard"
+                                       asp-action="Index">
+                                        Teacher Dashboard
+                                    </a>
+                                </li>
+                            }
+
+                            <!-- Student -->
+                            @if (User.IsInRole("Student"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white"
+                                       asp-controller="Dashboard"
+                                       asp-action="Index">
+                                        Student Dashboard
+                                    </a>
+                                </li>
+                            }
+
+                            <!-- Courses -->
+                            @if (User.IsInRole("SuperAdmin") ||
+                                 User.IsInRole("Admin") ||
+                                 User.IsInRole("Teacher") ||
+                                 User.IsInRole("Student"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white"
+                                       asp-controller="Courses"
+                                       asp-action="Index">
+                                        Courses
+                                    </a>
+                                </li>
+                            }
+
+                            <!-- Lessons -->
+                            @if (User.IsInRole("Admin") ||
+                                 User.IsInRole("Teacher") ||
+                                 User.IsInRole("Student"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white"
+                                       asp-controller="Lessons"
+                                       asp-action="Index">
+                                        Lessons
+                                    </a>
+                                </li>
+                            }
+
+                            <!-- Assignments -->
+                            @if (User.IsInRole("Admin") ||
+                                 User.IsInRole("Teacher") ||
+                                 User.IsInRole("Student"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white"
+                                       asp-controller="Assignments"
+                                       asp-action="Index">
+                                        Assignments
+                                    </a>
+                                </li>
+                            }
+
+                            <!-- Admin and Teacher Submissions -->
+                            @if (User.IsInRole("Admin") ||
+                                 User.IsInRole("Teacher"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white"
+                                       asp-controller="Submissions"
+                                       asp-action="AllSubmissions">
+                                        All Submissions
+                                    </a>
+                                </li>
+                            }
+
+                            <!-- Student My Submissions -->
+                            @if (User.IsInRole("Student"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white"
+                                       asp-controller="Submissions"
+                                       asp-action="Index">
+                                        My Submissions
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link text-white"
+                                       asp-controller="Enrollments"
+                                       asp-action="MyCourses">
+                                        My Courses
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <!-- RIGHT NAVIGATION -->
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <!-- Welcome -->
+                            <li class="nav-item">
+                                <span class="nav-link text-white">
+                                    Welcome,
+                                    @(currentUser?.FullName ?? User.Identity?.Name)
+                                </span>
+                            </li>
+
+                            <!-- Profile -->
+                            <li class="nav-item">
+                                <a class="nav-link text-white"
+                                   asp-controller="Account"
+                                   asp-action="Profile">
+                                    My Profile
+                                </a>
+                            </li>
+
+                            <!-- Change Password -->
+                            <li class="nav-item">
+                                <a class="nav-link text-white"
+                                   asp-controller="Account"
+                                   asp-action="ChangePassword">
+                                    Change Password
+                                </a>
+                            </li>
+
+                            <!-- Logout -->
+                            <li class="nav-item ms-lg-2">
+                                <form asp-controller="Account"
+                                      asp-action="Logout"
+                                      method="post">
+
+                                    <button type="submit"
+                                            class="btn btn-light btn-sm px-4">
+                                        Logout
+                                    </button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <!-- Student Registration -->
+                            <li class="nav-item">
+                                <a class="nav-link text-white"
+                                   asp-controller="Account"
+                                   asp-action="Register">
+                                    Register
+                                </a>
+                            </li>
+
+                            <!-- Separate Role Login Dropdown -->
+                            <li class="nav-item dropdown ms-lg-2">
+
+                                <button type="button"
+                                        class="btn btn-light btn-sm px-4 dropdown-toggle"
+                                        id="loginDropdown"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                    Login
+                                </button>
+
+                                <ul class="dropdown-menu dropdown-menu-end"
+                                    aria-labelledby="loginDropdown">
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Account"
+                                           asp-action="SuperAdminLogin">
+                                            SuperAdmin Login
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Account"
+                                           asp-action="AdminLogin">
+                                            Admin Login
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Account"
+                                           asp-action="TeacherLogin">
+                                            Teacher Login
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Account"
+                                           asp-action="StudentLogin">
+                                            Student Login
+                                        </a>
+                                    </li>
+
+                                </ul>
+                            </li>
+                        }
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container-fluid">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-top footer text-muted mt-4 py-3">
+        <div class="container text-center">
+            &copy; @DateTime.Now.Year - Learning Platform
+            - All Rights Reserved
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

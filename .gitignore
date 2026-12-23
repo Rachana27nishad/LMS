@@ -1,0 +1,10 @@
+﻿.vs/
+**/bin/
+**/obj/
+**/Properties/PublishProfiles/
+**/appsettings.Production.json
+**/wwwroot/uploads/
+*.user
+*.suo
+.env
+**/Views_Backup/

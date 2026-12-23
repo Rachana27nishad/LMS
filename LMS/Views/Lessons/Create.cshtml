@@ -1,0 +1,60 @@
+﻿@model LMS.Models.Lesson
+
+@{
+    ViewData["Title"] = "Create Lesson";
+}
+
+<div class="container mt-4">
+
+    <h2>Add New Lesson</h2>
+
+    <form asp-controller="Lessons"
+          asp-action="Create"
+          method="post">
+
+        <input type="hidden" asp-for="CourseId" />
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">
+                Lesson Title
+            </label>
+
+            <input asp-for="Title" class="form-control" />
+
+            <span asp-validation-for="Title"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Content" class="form-label">
+                Lesson Content
+            </label>
+
+            <textarea asp-for="Content"
+                      class="form-control"
+                      rows="8"></textarea>
+
+            <span asp-validation-for="Content"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Save Lesson
+        </button>
+
+        <a asp-controller="Lessons"
+           asp-action="Index"
+           asp-route-courseId="@Model.CourseId"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

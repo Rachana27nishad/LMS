@@ -1,0 +1,127 @@
+﻿@model LMS.ViewModels.TeacherRegisterViewModel
+
+@{
+    ViewData["Title"] = "Register New Teacher";
+}
+
+<div class="container d-flex justify-content-center align-items-center py-5">
+
+    <div class="card border-0 shadow-lg rounded-4"
+         style="max-width: 600px; width: 100%;">
+
+        <div class="card-header text-white text-center p-4 rounded-top-4"
+             style="background: linear-gradient(135deg, #172554, #2563eb);">
+
+            <h2 class="fw-bold mb-2">Register New Teacher</h2>
+
+            <p class="mb-0">
+                SuperAdmin Teacher Management
+            </p>
+
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+
+            <form asp-controller="Account"
+                  asp-action="TeacherRegister"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FullName"
+                           class="form-label fw-semibold">
+                    </label>
+
+                    <input asp-for="FullName"
+                           class="form-control form-control-lg"
+                           placeholder="Enter teacher full name" />
+
+                    <span asp-validation-for="FullName"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email"
+                           class="form-label fw-semibold">
+                    </label>
+
+                    <input asp-for="Email"
+                           class="form-control form-control-lg"
+                           placeholder="Enter teacher email" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber"
+                           class="form-label fw-semibold">
+                    </label>
+
+                    <input asp-for="PhoneNumber"
+                           class="form-control form-control-lg"
+                           type="tel"
+                           placeholder="Enter teacher phone number" />
+
+                    <span asp-validation-for="PhoneNumber"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password"
+                           class="form-label fw-semibold">
+                    </label>
+
+                    <input asp-for="Password"
+                           class="form-control form-control-lg"
+                           placeholder="Create password" />
+
+                    <span asp-validation-for="Password"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="ConfirmPassword"
+                           class="form-label fw-semibold">
+                    </label>
+
+                    <input asp-for="ConfirmPassword"
+                           class="form-control form-control-lg"
+                           placeholder="Confirm password" />
+
+                    <span asp-validation-for="ConfirmPassword"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary btn-lg w-100 rounded-3">
+                    Register Teacher
+                </button>
+
+                <a asp-controller="SuperAdmin"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary w-100 mt-3">
+                    Back to Dashboard
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

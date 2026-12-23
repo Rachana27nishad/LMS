@@ -1,0 +1,44 @@
+﻿@model LMS.Models.Lesson
+
+@{
+    ViewData["Title"] = "Edit Lesson";
+}
+
+<div class="container mt-4">
+
+    <h2>Edit Lesson</h2>
+
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="LessonId" />
+        <input type="hidden" asp-for="CourseId" />
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Content" class="form-label"></label>
+            <textarea asp-for="Content"
+                      class="form-control"
+                      rows="8"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Update Lesson
+        </button>
+
+        <a asp-action="Index"
+           asp-route-courseId="@Model.CourseId"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+</div>

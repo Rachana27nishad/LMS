@@ -1,0 +1,61 @@
+﻿@model LMS.Models.Assignment
+
+@{
+    ViewData["Title"] = "Edit Assignment";
+}
+
+<div class="container mt-4">
+    <h2>Edit Assignment</h2>
+
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="AssignmentId" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">
+                Assignment Title
+            </label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">
+                Description
+            </label>
+            <textarea asp-for="Description"
+                      class="form-control" rows="4"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CourseId" class="form-label">
+                Select Course
+            </label>
+            <select asp-for="CourseId"
+                    asp-items="ViewBag.Courses"
+                    class="form-select">
+                <option value="">-- Select Course --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DueDate" class="form-label">
+                Due Date
+            </label>
+            <input asp-for="DueDate"
+                   type="date" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Update Assignment
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Back
+        </a>
+    </form>
+</div>

@@ -1,0 +1,246 @@
+﻿@model IEnumerable<LMS.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Manage Students";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Manage Students</h2>
+            <p class="text-muted mb-0">
+                View and manage all registered students.
+            </p>
+        </div>
+
+        <a asp-controller="AdminDashboard"
+           asp-action="Index"
+           class="btn btn-outline-secondary mt-2">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Student Statistics -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <p class="text-muted mb-1">Total Registered Students</p>
+                    <h2 class="fw-bold text-primary mb-0">
+                        @Model.Count()
+                    </h2>
+                </div>
+
+                <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                    <span class="fs-2">👨‍🎓</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success and Error Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Students Table -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-3">Student List</h4>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Student Name</th>
+                            <th>Email Address</th>
+                            <th>Phone Number</th>
+                            <th>Email Status</th>
+                            <th>Account Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            var count = 1;
+
+                            foreach (var student in Model)
+                            {
+                                <tr>
+                                    <td>@count</td>
+
+                                    <td>
+                                        <div class="fw-semibold">
+                                            @student.FullName
+                                        </div>
+                                    </td>
+
+                                    <td>@student.Email</td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(student.PhoneNumber)
+                                            ? "Not Provided"
+                                            : student.PhoneNumber)
+                                    </td>
+
+                                    <td>
+                                        @if (student.EmailConfirmed)
+                                        {
+                                            <span class="badge bg-success">
+                                                Confirmed
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Not Confirmed
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (student.IsActive)
+                                        {
+                                            <span class="badge bg-success">
+                                                Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">
+                                                Inactive
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+
+                                        <div class="d-flex flex-wrap gap-2">
+
+                                            <!-- Edit Student -->
+                                            <a asp-controller="StudentManagement"
+                                               asp-action="Edit"
+                                               asp-route-id="@student.Id"
+                                               class="btn btn-sm btn-primary">
+                                                ✏️ Edit
+                                            </a>
+
+
+
+                                            <!-- Confirm / Unconfirm Email -->
+                                            <form asp-controller="StudentManagement"
+                                                  asp-action="ToggleEmailConfirmation"
+                                                  asp-route-id="@student.Id"
+                                                  method="post"
+                                                  onsubmit="return confirm('Are you sure you want to change email confirmation status?');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                @if (student.EmailConfirmed)
+                                                {
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-outline-warning">
+                                                        Unconfirm Email
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-outline-success">
+                                                        Confirm Email
+                                                    </button>
+                                                }
+                                            </form>
+
+                                            <!-- Activate / Deactivate Student -->
+                                            @if (student.IsActive)
+                                            {
+                                                <form asp-controller="StudentManagement"
+                                                      asp-action="Deactivate"
+                                                      asp-route-id="@student.Id"
+                                                      method="post"
+                                                      onsubmit="return confirm('Are you sure you want to deactivate this student?');">
+
+                                                    @Html.AntiForgeryToken()
+
+                                                    <button type="submit" class="btn btn-sm btn-danger">
+                                                        Deactivate
+                                                    </button>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <form asp-controller="StudentManagement"
+                                                      asp-action="Activate"
+                                                      asp-route-id="@student.Id"
+                                                      method="post"
+                                                      onsubmit="return confirm('Are you sure you want to activate this student?');">
+
+                                                    @Html.AntiForgeryToken()
+
+                                                    <button type="submit" class="btn btn-sm btn-success">
+                                                        Activate
+                                                    </button>
+                                                </form>
+                                            }
+
+                                            <!-- Permanently Delete Student -->
+                                            <form asp-controller="StudentManagement"
+                                                  asp-action="Delete"
+                                                  asp-route-id="@student.Id"
+                                                  method="post"
+                                                  onsubmit="return confirm('WARNING! This student account will be permanently deleted. Student details will be archived. Are you sure?');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                    🗑️ Delete
+                                                </button>
+                                            </form>
+
+                                        </div>
+                              
+                                    </td>
+                                </tr>
+
+                                count++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7"
+                                    class="text-center py-4 text-muted">
+                                    No students registered yet.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>

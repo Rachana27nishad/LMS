@@ -1,0 +1,48 @@
+﻿@model LMS.Models.Course
+
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4>Course Details</h4>
+                </div>
+
+                <div class="card-body">
+                    <h3>@Model.CourseName</h3>
+
+                    <hr />
+
+                    <h6>Course Description</h6>
+                    <p>@Model.Description</p>
+
+                    <h6>Category</h6>
+                    <p>@Model.Category</p>
+
+                    <h6>Course Price</h6>
+                    <h4 class="text-success">₹@Model.Price</h4>
+
+                    <h6>Created Date</h6>
+                    <p>@Model.CreatedDate.ToString("dd MMM yyyy")</p>
+
+                    <hr />
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.CourseId"
+                       class="btn btn-warning">
+                        Edit Course
+                    </a>
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+                        Back to Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,104 @@
+﻿@model LMS.ViewModels.EditTeacherViewModel
+
+@{
+    ViewData["Title"] = "Edit Teacher";
+}
+
+<div class="container mt-5 mb-5" style="max-width: 700px;">
+
+    <div class="card border-0 shadow-lg rounded-4">
+
+        <div class="card-header text-white text-center p-4"
+             style="background: linear-gradient(135deg, #172554, #2563eb);">
+
+            <h2 class="fw-bold mb-1">Edit Teacher</h2>
+
+            <p class="mb-0">
+                Update teacher information.
+            </p>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger">
+            </div>
+
+            <form asp-controller="TeacherManagement"
+                  asp-action="Edit"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+
+                    <label asp-for="FullName"
+                           class="form-label fw-semibold">
+                    </label>
+
+                    <input asp-for="FullName"
+                           class="form-control" />
+
+                    <span asp-validation-for="FullName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Email"
+                           class="form-label fw-semibold">
+                    </label>
+
+                    <input asp-for="Email"
+                           class="form-control" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label asp-for="PhoneNumber"
+                           class="form-label fw-semibold">
+                    </label>
+
+                    <input asp-for="PhoneNumber"
+                           class="form-control" />
+
+                    <span asp-validation-for="PhoneNumber"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary px-4">
+                        Save Changes
+                    </button>
+
+                    <a asp-controller="TeacherManagement"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary px-4">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

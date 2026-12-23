@@ -1,0 +1,58 @@
+﻿@model LMS.Models.Assignment
+
+@{
+    ViewData["Title"] = "Assignment Details";
+}
+
+<div class="container mt-4">
+    <h2>Assignment Details</h2>
+
+    <div class="card mt-3">
+        <div class="card-body">
+
+            <h4>@Model.Title</h4>
+
+            <hr />
+
+            <p>
+                <strong>Course:</strong>
+                @Model.Course?.CourseName
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                @Model.Description
+            </p>
+
+            <p>
+                <strong>Due Date:</strong>
+                @Model.DueDate.ToString("dd MMMM yyyy")
+            </p>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Edit"
+                   asp-route-id="@Model.AssignmentId"
+                   class="btn btn-warning">
+                    Edit
+                </a>
+            }
+            
+            @if (User.IsInRole("Student"))
+            {
+                <a asp-controller="Submissions"
+                   asp-action="Create"
+                   asp-route-assignmentId="@Model.AssignmentId"
+                   class="btn btn-success">
+                    Submit Assignment
+                </a>
+            }
+
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back to Assignments
+            </a>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,109 @@
+﻿```cshtml
+@model IEnumerable<LMS.Models.Course>
+
+@{
+    ViewData["Title"] = "My Courses";
+}
+
+<div class="container mt-4 mb-5">
+
+    <h2 class="mb-2">My Enrolled Courses</h2>
+
+    <p class="text-muted">
+        Manage and access your enrolled courses.
+    </p>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show">
+            @TempData["Message"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+
+            @foreach (var course in Model)
+            {
+                <div class="col-md-4 mb-4">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title fw-bold">
+                                @course.CourseName
+                            </h5>
+
+                            <span class="badge bg-info text-dark align-self-start">
+                                @course.Category
+                            </span>
+
+                            <p class="mt-3">
+                                @course.Description
+                            </p>
+
+                            <h5 class="text-success mb-3">
+                                ₹@course.Price
+                            </h5>
+
+                            <div class="mt-auto">
+
+                                <a asp-controller="Courses"
+                                   asp-action="Details"
+                                   asp-route-id="@course.CourseId"
+                                   class="btn btn-primary w-100 mb-2">
+                                    View Course
+                                </a>
+
+                                <form asp-controller="Enrollments"
+                                      asp-action="Unenroll"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to unenroll from this course?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="courseId"
+                                           value="@course.CourseId" />
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger w-100">
+                                        Unenroll
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            You have not enrolled in any courses yet.
+            Explore available courses to get started.
+        </div>
+
+        <a asp-controller="Courses"
+           asp-action="Index"
+           class="btn btn-primary">
+            Explore Courses
+        </a>
+    }
+
+</div>
+```

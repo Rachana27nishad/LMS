@@ -1,0 +1,322 @@
+﻿@using LMS.Models
+
+@{
+    ViewData["Title"] = "SuperAdmin Dashboard";
+    var admins = ViewBag.AdminList as List<ApplicationUser>;
+}
+
+<div class="container mt-4">
+
+    <!-- Dashboard Header -->
+    <div class="p-5 mb-4 text-white rounded-4 shadow"
+         style="background: linear-gradient(135deg, #172554, #2563eb);">
+
+        <h1 class="display-5 fw-bold">SuperAdmin Dashboard</h1>
+        <p class="fs-5 mb-0">
+            Welcome to the LMS SuperAdmin Control Panel.
+        </p>
+    </div>
+
+
+      
+    <!-- Dashboard Statistics -->
+    <div class="row mt-4">
+
+        <!-- Total Admins -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow border-0 rounded-4 h-100">
+                <div class="card-body p-4">
+                    <h5 class="text-muted">Total Admins</h5>
+                    <h2 class="fw-bold text-primary">
+                        @ViewBag.TotalAdmins
+                    </h2>
+                    <p class="mb-0">Registered Admin Accounts</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Admins -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow border-0 rounded-4 h-100">
+                <div class="card-body p-4">
+                    <h5 class="text-muted">Active Admins</h5>
+                    <h2 class="fw-bold text-success">
+                        @ViewBag.ActiveAdmins
+                    </h2>
+                    <p class="mb-0">Currently Active Accounts</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deactivated Admins -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow border-0 rounded-4 h-100">
+                <div class="card-body p-4">
+                    <h5 class="text-muted">Deactivated Admins</h5>
+                    <h2 class="fw-bold text-danger">
+                        @ViewBag.DeactivatedAdmins
+                    </h2>
+                    <p class="mb-0">Disabled Admin Accounts</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Total Students -->
+    <div class="row mt-2">
+        <div class="col-md-4 mb-3">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-body p-4">
+                    <h5 class="text-muted">Total Students</h5>
+                    <h2 class="fw-bold text-info">
+                        @ViewBag.TotalStudents
+                    </h2>
+                    <p class="mb-0">Registered Student Accounts</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <!-- Admin Registration -->
+    <div class="card shadow border-0 rounded-4 mt-4">
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-3">Admin Management</h4>
+
+            <p class="text-muted">
+                Manage administrator accounts for the LMS platform.
+            </p>
+
+            <a asp-controller="Account"
+               asp-action="AdminRegister"
+               class="btn btn-primary">
+                + Register New Admin
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show mt-3">
+            @TempData["Message"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Registered Admins -->
+    <div class="card shadow border-0 rounded-4 mt-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-3">Registered Admins</h4>
+
+            <!-- Admin Search and Status Filter -->
+            <form asp-controller="SuperAdmin"
+                  asp-action="Index"
+                  method="get"
+                  class="row g-2 mb-4">
+
+                <div class="col-md-5">
+                    <input type="text"
+                           name="search"
+                           value="@ViewBag.SearchTerm"
+                           class="form-control"
+                           placeholder="Search Admin by Name or Email..." />
+                </div>
+
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+
+                        <option value=""
+                                selected="@(string.IsNullOrEmpty(ViewBag.StatusFilter?.ToString()))">
+                            All Admins
+                        </option>
+
+                        <option value="Active"
+                                selected="@(ViewBag.StatusFilter?.ToString() == "Active")">
+                            Active Admins
+                        </option>
+
+                        <option value="Deactivated"
+                                selected="@(ViewBag.StatusFilter?.ToString() == "Deactivated")">
+                            Deactivated Admins
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Filter
+                    </button>
+                </div>
+
+                <div class="col-md-2">
+                    <a asp-controller="SuperAdmin"
+                       asp-action="Index"
+                       class="btn btn-secondary w-100">
+                        Reset
+                    </a>
+                </div>
+
+            </form>
+
+            <!-- Admin Table -->
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Details</th>
+                            <th>Account Status</th>
+                            <th>Manage</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (admins != null && admins.Any())
+                        {
+                            int count = 1;
+
+                            foreach (var admin in admins)
+                            {
+                                bool isDeactivated =
+                                    admin.LockoutEnd.HasValue &&
+                                    admin.LockoutEnd.Value > DateTimeOffset.UtcNow;
+
+                                <tr>
+
+                                    <td>@count</td>
+
+                                    <td>@admin.FullName</td>
+
+                                    <td>@admin.Email</td>
+
+                                    <td>
+                                        <span class="badge bg-primary">
+                                            Admin
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <a asp-controller="SuperAdmin"
+                                           asp-action="Details"
+                                           asp-route-id="@admin.Id"
+                                           class="btn btn-sm btn-info text-white">
+                                            View Details
+                                        </a>
+                                    </td>
+
+                                    <td>
+                                        @if (isDeactivated)
+                                        {
+                                            <span class="badge bg-danger">
+                                                Deactivated
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">
+                                                Active
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+
+                                        <div class="d-flex gap-2">
+
+                                            <!-- Activate / Deactivate -->
+                                            <form asp-controller="SuperAdmin"
+                                                  asp-action="SetAdminStatus"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@admin.Id" />
+
+                                                <input type="hidden"
+                                                       name="activate"
+                                                       value="@isDeactivated.ToString().ToLower()" />
+
+                                                @if (isDeactivated)
+                                                {
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-success">
+                                                        Activate
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-danger">
+                                                        Deactivate
+                                                    </button>
+                                                }
+
+                                            </form>
+
+                                            <!-- Delete Admin -->
+                                            <form asp-controller="SuperAdmin"
+                                                  asp-action="DeleteAdmin"
+                                                  method="post"
+                                                  onsubmit="return confirm('Are you sure you want to permanently delete this Admin account?');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@admin.Id" />
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger">
+                                                    Delete
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                                count++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7"
+                                    class="text-center text-muted py-4">
+                                    No Admin accounts found.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

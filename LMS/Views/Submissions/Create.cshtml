@@ -1,0 +1,66 @@
+﻿@model LMS.Models.Submission
+
+@{
+    ViewData["Title"] = "Submit Assignment";
+    var assignment = ViewBag.Assignment as LMS.Models.Assignment;
+}
+
+<div class="container mt-4">
+    <h2>Submit Assignment</h2>
+
+    @if (assignment != null)
+    {
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4>@assignment.Title</h4>
+                <p><strong>Course:</strong> @assignment.Course?.CourseName</p>
+                <p><strong>Description:</strong> @assignment.Description</p>
+                <p><strong>Due Date:</strong> @assignment.DueDate.ToString("dd MMM yyyy")</p>
+            </div>
+        </div>
+    }
+
+    <form asp-action="Create" method="post"
+          enctype="multipart/form-data">
+
+        <input type="hidden" asp-for="AssignmentId" />
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="AnswerText" class="form-label">
+                Your Answer
+            </label>
+
+            <textarea asp-for="AnswerText"
+                      class="form-control"
+                      rows="6"
+                      placeholder="Write your answer here..."></textarea>
+
+            <span asp-validation-for="AnswerText"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Upload Assignment File</label>
+
+            <input type="file"
+                   name="uploadedFile"
+                   class="form-control"
+                   accept=".pdf,.doc,.docx" />
+
+            <small class="text-muted">
+                Allowed formats: PDF, DOC, DOCX. Maximum size: 5 MB.
+            </small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Submit Assignment
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            My Submissions
+        </a>
+    </form>
+</div>

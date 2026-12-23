@@ -1,0 +1,86 @@
+﻿@model LMS.Models.Submission
+
+@{
+    ViewData["Title"] = "Review Submission";
+}
+
+<div class="container mt-4">
+
+    <h2>Review Student Submission</h2>
+
+    <div class="card mt-3">
+        <div class="card-body">
+
+            <h4>@Model.Assignment?.Title</h4>
+
+            <p>
+                <strong>Course:</strong>
+                @Model.Assignment?.Course?.CourseName
+            </p>
+
+            <p>
+                <strong>Student ID:</strong>
+                @Model.StudentId
+            </p>
+
+            <p>
+                <strong>Submitted Date:</strong>
+                @Model.SubmittedAt.ToString("dd MMM yyyy")
+            </p>
+
+            <hr />
+
+            <h5>Student Answer</h5>
+
+            <div class="border rounded p-3 mb-4">
+                @Model.AnswerText
+            </div>
+
+            <form asp-action="Review" method="post">
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.SubmissionId" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label class="form-label">Marks (0–100)</label>
+
+                    <input type="number"
+                           name="marks"
+                           class="form-control"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           value="@Model.Marks" />
+
+                    <span class="text-danger">
+                        @Html.ValidationMessage("marks")
+                    </span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Feedback</label>
+
+                    <textarea name="feedback"
+                              class="form-control"
+                              rows="4">@Model.Feedback</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Save Evaluation
+                </button>
+
+                <a asp-action="AllSubmissions"
+                   class="btn btn-secondary">
+                    Back
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

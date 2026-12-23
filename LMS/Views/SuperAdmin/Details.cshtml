@@ -1,0 +1,84 @@
+﻿@model LMS.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Admin Details";
+}
+
+<div class="container mt-5" style="max-width: 750px;">
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-header text-white p-4"
+             style="background: linear-gradient(135deg, #172554, #2563eb);">
+
+            <h2 class="fw-bold mb-1">Admin Details</h2>
+            <p class="mb-0">Administrator Account Information</p>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="mb-3">
+                <label class="text-muted">Full Name</label>
+                <h5 class="fw-bold">@Model.FullName</h5>
+            </div>
+
+            <hr />
+
+            <div class="mb-3">
+                <label class="text-muted">Email Address</label>
+                <h5 class="fw-bold">@Model.Email</h5>
+            </div>
+
+            <hr />
+
+            <div class="mb-3">
+                <label class="text-muted">Username</label>
+                <h5 class="fw-bold">@Model.UserName</h5>
+            </div>
+
+            <hr />
+
+            <div class="mb-3">
+                <label class="text-muted">Phone Number</label>
+                <h5 class="fw-bold">
+                    @(string.IsNullOrWhiteSpace(Model.PhoneNumber)
+                        ? "Not Provided"
+                        : Model.PhoneNumber)
+                </h5>
+            </div>
+
+            <hr />
+
+            <div class="mb-3">
+                <label class="text-muted">Account Role</label>
+                <div>
+                    <span class="badge bg-primary fs-6">Admin</span>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="mb-3">
+                <label class="text-muted">Email Confirmed</label>
+                <div>
+                    @if (Model.EmailConfirmed)
+                    {
+                        <span class="badge bg-success">Confirmed</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Not Confirmed</span>
+                    }
+                </div>
+            </div>
+
+            <a asp-controller="SuperAdmin"
+               asp-action="Index"
+               class="btn btn-secondary mt-3">
+                Back to Dashboard
+            </a>
+
+        </div>
+    </div>
+</div>

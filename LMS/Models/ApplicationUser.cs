@@ -1,0 +1,16 @@
+﻿
+using Microsoft.AspNetCore.Identity;
+
+namespace LMS.Models
+{
+    public class ApplicationUser : IdentityUser
+    {
+        public string FullName { get; set; } = string.Empty;
+
+        public string Role { get; set; } = "Student";
+
+        public string? ProfilePicture { get; set; }
+
+        public bool IsActive { get; set; } = true;
+    }
+}
